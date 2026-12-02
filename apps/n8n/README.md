@@ -1,11 +1,11 @@
-# SQL AI — n8n Backend
+# SQL AI: n8n Backend
 
 Workflow n8n yang jadi backend SQL AI Data Management:
 
-- **Auth Service** — login + CRUD user (role-based).
-- **SQL AI Agent** — NL → SQL → eksekusi → narasi hasil.
-- **Database Explorer / Selector** — introspeksi schema.
-- **Chat history** — Save/Update Message, Get Sessions, Get History, Delete Session.
+- **Auth Service**: login + CRUD user (role-based).
+- **SQL AI Agent**: NL → SQL → eksekusi → narasi hasil.
+- **Database Explorer / Selector**: introspeksi schema.
+- **Chat history**: Save/Update Message, Get Sessions, Get History, Delete Session.
 
 Semua workflow terhubung ke Microsoft SQL Server via node `n8n-nodes-base.microsoftSql`.
 
@@ -44,7 +44,7 @@ Buka `http://localhost:5678`.
 
 ### 2. Setup owner account n8n (first-time only)
 
-UI akan minta buat **owner account** — email + password pilihan Anda sendiri, disimpan lokal di `~/.n8n/database.sqlite`. Ini akun untuk login UI editor n8n saja, **tidak ada hubungan** dengan akun aplikasi SQL AI atau SQL login.
+UI akan minta buat **owner account**, email + password pilihan Anda sendiri, disimpan lokal di `~/.n8n/database.sqlite`. Ini akun untuk login UI editor n8n saja, **tidak ada hubungan** dengan akun aplikasi SQL AI atau SQL login.
 
 ### 3. Enable SQL Server TCP + buat SQL Login
 
@@ -79,7 +79,7 @@ sqlcmd -S localhost -U n8n_user -P "YourPassword" -d TestDB -Q "SELECT COUNT(*) 
 
 n8n UI → sidebar **Credentials** → **+ Create Credential**.
 
-**Microsoft SQL** — pilih dari list → isi:
+**Microsoft SQL**: pilih dari list → isi:
 
 | Field                    | Value                                 |
 | ------------------------ | ------------------------------------- |
@@ -96,11 +96,11 @@ n8n UI → sidebar **Credentials** → **+ Create Credential**.
 
 Save → banner test harus hijau "Connection tested successfully". Kalau merah, cek Troubleshooting di bawah.
 
-**LLM (Anthropic/OpenAI)** — pilih type sesuai provider → isi API key + base URL kalau pakai gateway custom.
+**LLM (Anthropic/OpenAI)**: pilih type sesuai provider → isi API key + base URL kalau pakai gateway custom.
 
 ### 5. Catat ID credential + replace di workflow JSON
 
-Workflow yang di-export memakai **credential ID lama** dari developer sebelumnya (`2OxPIfEIqtH9wVkc`). ID tidak ada di n8n Anda — harus di-replace dengan ID credential baru Anda sebelum import.
+Workflow yang di-export memakai **credential ID lama** dari developer sebelumnya (`2OxPIfEIqtH9wVkc`). ID tidak ada di n8n Anda, harus di-replace dengan ID credential baru Anda sebelum import.
 
 **Ambil ID credential MSSQL**: n8n UI → Credentials → klik `Microsoft SQL account` → lihat URL browser:
 ```
@@ -126,7 +126,7 @@ Select-String -Path "*.json" -Pattern "2OxPIfEIqtH9wVkc" | Measure-Object | % Co
 Select-String -Path "*.json" -Pattern $MSSQL_NEW | Measure-Object | % Count
 ```
 
-> **PENTING**: `MSSQL_NEW` **harus** ID asli dari URL. Jangan paste placeholder — kalau Anda replace dengan string literal placeholder, workflow JSON jadi corrupt dan harus `git checkout -- apps/n8n/workflows/` untuk restore.
+> **PENTING**: `MSSQL_NEW` **harus** ID asli dari URL. Jangan paste placeholder, kalau Anda replace dengan string literal placeholder, workflow JSON jadi corrupt dan harus `git checkout -- apps/n8n/workflows/` untuk restore.
 
 Credential **LLM tidak** ada di JSON (field `credentials` kosong untuk node LLM di export). Nanti di-link manual di UI setelah import.
 
@@ -150,7 +150,7 @@ Buka workflow **SQL AI Agent** → cari node LLM (biasanya nama `Anthropic Chat 
 
 Kemudian untuk tiap workflow (ada 9):
 - Buka workflow
-- Pastikan tidak ada node merah (kalau ada, credential belum ter-link — klik node → pilih credential → Save)
+- Pastikan tidak ada node merah (kalau ada, credential belum ter-link, klik node → pilih credential → Save)
 - Toggle **Active** di pojok kanan atas
 
 Verifikasi webhook aktif:
@@ -216,7 +216,7 @@ POST  /webhook/delete-session
 
 > `POST /webhook/export-data` dipanggil frontend (tombol Ekspor Excel/CSV/PDF), tetapi workflow-nya belum ada di `workflows/`. Tambahkan export workflow tersebut ke repo.
 
-Webhook URL **bukan credential** — hanya endpoint publik n8n. Base URL dikonfigurasi di `apps/web/src/environments/environment.ts`.
+Webhook URL **bukan credential**, hanya endpoint publik n8n. Base URL dikonfigurasi di `apps/web/src/environments/environment.ts`.
 
 ## Troubleshooting
 
@@ -228,5 +228,5 @@ Webhook URL **bukan credential** — hanya endpoint publik n8n. Base URL dikonfi
 | `Credential with ID "2OxPIfEIqtH9wVkc" does not exist` | Workflow JSON masih pakai ID lama. Ulang step 5 (replace ID), lalu re-import (step 6). |
 | `ResponseError: webhook ... is not registered`      | Workflow belum **Active**. Toggle Active di pojok kanan atas. Kalau nolak di-toggle, ada node yang masih merah → link credential dulu. |
 | `{"message":"Error in workflow"}` dari webhook      | Pesan generik. Buka n8n UI → **Executions** → klik eksekusi terakhir → lihat node merah + error detail. |
-| String `__n8n_BLANK_VALUE_<uuid>` di export         | Placeholder n8n internal yang artinya "field sengaja kosong". **Bukan password**. Tapi developer sebelumnya pernah set string ini sebagai password SQL login — kalau Anda inherit SQL instance mereka, pakai string itu persis sebagai password; kalau fresh install, abaikan. |
-| MMC error "could not create the snap-in" buka SQL Configuration Manager | Launch `.msc` langsung: `C:\Windows\SysWOW64\SQLServerManager16.msc` (angka = versi SQL Server; 16 untuk 2022). |
+| String `__n8n_BLANK_VALUE_<uuid>` di export         | Placeholder n8n internal yang artinya "field sengaja kosong". **Bukan password**. Tapi developer sebelumnya pernah set string ini sebagai password SQL login, kalau Anda inherit SQL instance mereka, pakai string itu persis sebagai password, kalau fresh install, abaikan. |
+| MMC error "could not create the snap-in" buka SQL Configuration Manager | Launch `.msc` langsung: `C:\Windows\SysWOW64\SQLServerManager16.msc` (angka = versi SQL Server, 16 untuk 2022). |

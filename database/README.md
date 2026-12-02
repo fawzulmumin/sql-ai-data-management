@@ -48,11 +48,11 @@ $hashBytes = $sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($salt + $pas
 $hash = -join ($hashBytes | ForEach-Object { '{0:x2}' -f $_ })
 $stored = "${salt}:${hash}"
 
-# Opsi A — print SQL (copy-paste ke SSMS)
+# Opsi A: print SQL (copy-paste ke SSMS)
 Write-Host "USE TestDB;"
 Write-Host "UPDATE dbo.users SET password = N'$stored' WHERE username = N'$username';"
 
-# Opsi B — eksekusi langsung via sqlcmd (ganti -E ke -U/-P kalau tidak pakai Windows Auth)
+# Opsi B: eksekusi langsung via sqlcmd (ganti -E ke -U/-P kalau tidak pakai Windows Auth)
 # sqlcmd -S "localhost\SQLEXPRESS22B" -E -d TestDB -Q "UPDATE dbo.users SET password = N'$stored' WHERE username = N'$username';"
 
 Write-Host "Login: $username / $password"

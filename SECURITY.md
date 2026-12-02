@@ -32,7 +32,7 @@ Sebagian temuan lain dari audit masih dalam pengerjaan. Rinciannya tidak dipubli
 Sebelum re-import workflow setelah upgrade security:
 
 ```powershell
-# Generate secret 32-byte random (hex, 64 char — lebih panjang dari minimum 32 char)
+# Generate secret 32-byte random (hex, 64 char: lebih panjang dari minimum 32 char)
 $secret = -join ((1..64) | % { '{0:x}' -f (Get-Random -Max 16) })
 Add-Content apps\n8n\.env "JWT_SECRET=$secret"
 ```
@@ -51,7 +51,7 @@ npm run n8n:import
 n8n start
 ```
 
-Semua user existing harus **login ulang** — token lama (base64 polos) tidak kompatibel dengan verifier HMAC baru.
+Semua user existing harus **login ulang**, token lama (base64 polos) tidak kompatibel dengan verifier HMAC baru.
 
 ## Reporting vulnerability baru
 

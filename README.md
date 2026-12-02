@@ -1,4 +1,4 @@
-# SQL AI — Data Management Agent
+# SQL AI: Data Management Agent
 
 ![Angular](https://img.shields.io/badge/Angular-DD0031?logo=angular&logoColor=white)
 ![n8n](https://img.shields.io/badge/n8n-EA4B71?logo=n8n&logoColor=white)
@@ -10,11 +10,11 @@ Monorepo untuk **SQL AI Data Management**: agen AI yang menerima pertanyaan natu
 
 ## Fitur
 
-- **Tanya data dengan bahasa natural** — pertanyaan diterjemahkan menjadi query T-SQL oleh agen AI, lalu hasilnya dijelaskan dalam bentuk narasi.
-- **Autentikasi dan role-based access** — login dengan token, akses dibatasi sesuai peran pengguna.
-- **Konfirmasi operasi destruktif** — perubahan data harus dikonfirmasi pengguna sebelum dijalankan.
-- **Riwayat chat** — sesi percakapan disimpan, bisa dibuka ulang, dan dihapus.
-- **Database explorer dan selector** — telusuri struktur database dan pilih database target.
+- **Tanya data dengan bahasa natural**: pertanyaan diterjemahkan menjadi query T-SQL oleh agen AI, lalu hasilnya dijelaskan dalam bentuk narasi.
+- **Autentikasi dan role-based access**: login dengan token, akses dibatasi sesuai peran pengguna.
+- **Konfirmasi operasi destruktif**: perubahan data harus dikonfirmasi pengguna sebelum dijalankan.
+- **Riwayat chat**: sesi percakapan disimpan, bisa dibuka ulang, dan dihapus.
+- **Database explorer dan selector**: telusuri struktur database dan pilih database target.
 
 ## Arsitektur
 
@@ -28,9 +28,9 @@ flowchart LR
     N -->|hasil + narasi| W
 ```
 
-- `apps/web` — Angular 22 SPA (chat, login, user management).
-- `apps/n8n` — workflow n8n (auth, SQL agent, chat history, DB explorer).
-- `database/` — SSMS SQL dumps untuk `TestDB` + `TestDB4`.
+- `apps/web`: Angular 22 SPA (chat, login, user management).
+- `apps/n8n`: workflow n8n (auth, SQL agent, chat history, DB explorer).
+- `database/`: SSMS SQL dumps untuk `TestDB` + `TestDB4`.
 
 ### Workflow n8n
 
@@ -63,7 +63,7 @@ sql-ai-data-management/
 
 - Node.js 22.22.3+ (LTS 22) dan npm 11+
 - Microsoft SQL Server (lokal atau remote)
-- (Opsional) Docker Desktop — untuk mode container
+- (Opsional) Docker Desktop, untuk mode container
 
 ## Quick start (lokal Windows)
 
@@ -92,7 +92,7 @@ npm install -g n8n
 n8n start
 ```
 
-Buka `http://localhost:5678` dan ikuti **step 2–7** di [`apps/n8n/README.md`](apps/n8n/README.md#setup-lokal-di-windows-recommended):
+Buka `http://localhost:5678` dan ikuti **step 2-7** di [`apps/n8n/README.md`](apps/n8n/README.md#setup-lokal-di-windows-recommended):
 
 1. Setup owner account n8n.
 2. Enable SQL Server TCP + buat SQL login `n8n_user`.
@@ -103,7 +103,7 @@ Buka `http://localhost:5678` dan ikuti **step 2–7** di [`apps/n8n/README.md`](
 
 ### 4. Seed user pertama
 
-Tabel `dbo.users` yang di-restore sudah berisi user existing tapi password-nya tidak diketahui. Reset salah satu user dengan hash baru — lihat [`database/README.md#seed-user-pertama`](database/README.md#seed-user-pertama).
+Tabel `dbo.users` yang di-restore sudah berisi user existing tapi password-nya tidak diketahui. Reset salah satu user dengan hash baru, lihat [`database/README.md#seed-user-pertama`](database/README.md#seed-user-pertama).
 
 Verifikasi:
 ```powershell
@@ -149,9 +149,9 @@ n8n dijalankan terpisah (`npm run n8n:up` atau instalasi native). Atur `N8N_ENCR
 
 ## Environment variables
 
-- `apps/n8n/.env` (dari `.env.example`) — config startup n8n.
-- `apps/web/src/environments/environment.ts` — base URL n8n untuk dev lokal (`http://localhost:5678/webhook`).
-- `apps/web/src/environments/environment.production.ts` — base URL n8n untuk build production/Kubernetes (`/sql-ai/webhook`).
+- `apps/n8n/.env` (dari `.env.example`), config startup n8n.
+- `apps/web/src/environments/environment.ts`: base URL n8n untuk dev lokal (`http://localhost:5678/webhook`).
+- `apps/web/src/environments/environment.production.ts`: base URL n8n untuk build production/Kubernetes (`/sql-ai/webhook`).
 
 Credential SQL Server dan LLM API key **tidak** disimpan di `.env`. Dikonfigurasi via UI n8n (Credentials vault), dienkripsi pakai `N8N_ENCRYPTION_KEY`.
 
@@ -164,7 +164,7 @@ Lihat juga [`apps/n8n/README.md#troubleshooting`](apps/n8n/README.md#troubleshoo
 | Gejala                                              | Fix                                                                 |
 | --------------------------------------------------- | ------------------------------------------------------------------- |
 | `n8n: command not found` setelah install            | Tutup/buka PowerShell lagi, atau cek `npm config get prefix` ada di PATH. |
-| `SQLite package has not been found installed`       | Rebuild sqlite3 native binary — lihat apps/n8n/README. |
+| `SQLite package has not been found installed`       | Rebuild sqlite3 native binary, lihat apps/n8n/README. |
 | `webhook not registered`                            | Workflow belum di-activate di UI.                                   |
 | Tombol **Active** nolak di-toggle                   | Node ada yang merah → credential belum di-link.                     |
 | `Login failed for user 'n8n_user'`                  | Password credential beda dengan SQL login. Re-type di n8n UI (jangan paste). |

@@ -1,4 +1,4 @@
-# SQL AI — Web Frontend
+# SQL AI: Web Frontend
 
 Angular 22 SPA untuk SQL AI Data Management agent. Menyediakan chat UI, login, dan user management yang berkomunikasi dengan backend n8n via webhook.
 
